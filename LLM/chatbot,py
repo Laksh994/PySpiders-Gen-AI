@@ -1,0 +1,14 @@
+import os
+from langchain_google_genai import ChatGoogleGenerativeAI
+model=ChatGoogleGenerativeAI(
+    api_key=os.environ["GEMINI_API_KEY"],
+    model= 'gemini-2.5-flash'
+)
+
+while True:
+    chr=input("User Query:")
+    if chr.lower()=="exit":
+        break
+    else:
+        response=model.invoke(chr)
+        print("AI Response:",response.content)
