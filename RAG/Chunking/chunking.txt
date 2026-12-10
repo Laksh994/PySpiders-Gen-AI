@@ -45,3 +45,5 @@ CHUNKING TECHNIQUES
         chunk 1=>it coverts or splits the document into small part
         chunk 2=>small parts(chunks).why it is required and can we
         chunk 3=>and can we take the entire context?No, if we take
+
+3.Sentence based chuncking

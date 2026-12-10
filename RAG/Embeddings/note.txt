@@ -1,0 +1,39 @@
+RAG
+😊🤣❤️😍😒🙌👍😁💕😘👌
+What is      RAG?
+
+RAG(Retrivel       Augumented Generation) is a technique that retrieves the relevent
+information      from the external source and used to      generate information accurate,
+context based by using LLM.
+
+Where it is used?
+
+Chatbots
+Chatbots+AI    Agents
+Chatbots+      MCP(Model Context Protocol)
+google.com
+ my-site.org 
+nic.in
+ startup.co
+
+<div class="header">
+  <h1>Welcome to   TechStore.in!</h1>
+  <p>Check out our <b>latest</b> deals at   example.com &amp; partner.org.</p>
+</div>
+
+<section id="offers">
+  <ul>
+    <li>Laptops starting at $499.99!!   (Limited time @ startup.co)</li>
+    <li>Free shipping   on orders above Rs. 999.00 #mega-sale</li>
+  </ul>
+  <br/>
+  <a href="https://example.com">Click here</a>   for more info...
+</section>
+
+
+
+RAG(Retrivel       Augumented Generation) is a technique that retrieves the relevent
+information      from the external source and used to      generate information accurate,
+context based by using LLM.
+
+Where it is used?
