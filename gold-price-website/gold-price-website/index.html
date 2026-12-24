@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GoldCast India – Gold Price Today &amp; Forecast</title>
+<meta name="claude:search" content="A gold price website for India. It shows gold rates per gram, 8 gram and 10 gram for 24K, 22K, 18K, 14K and 9K, explains gold purity grades, and charts a forecast for the coming days and months with an uncertainty band. Includes a jewellery cost calculator. Also known as a gold rate tracker or gold price predictor.">
+<style>
+:root{--bg:#faf8f3;--card:#fff;--ink:#1d1b16;--mute:#6b665a;--line:#e6e1d3;--gold:#b07d0a;--gold-soft:rgba(176,125,10,.16);--hist:#3b3a35;--up:#1f7a45;--down:#b3392b;--chip:#f1ecdd}
+@media(prefers-color-scheme:dark){:root{--bg:#14130f;--card:#1d1b16;--ink:#f3efe3;--mute:#a49e8d;--line:#322f26;--gold:#e0b04a;--gold-soft:rgba(224,176,74,.18);--hist:#cfcabb;--up:#5cc68a;--down:#f08272;--chip:#2a271f}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header.top{padding:34px 0 22px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;color:var(--gold);font-weight:700;letter-spacing:.04em;font-size:14px;text-transform:uppercase}
+.brand i{width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,#f3d27a,var(--gold));display:inline-block}
+h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:12px 0 8px}
+.sub{color:var(--mute);max-width:640px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;margin-top:22px}
+@media(max-width:760px){.hero{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.big{font-family:Georgia,serif;font-size:clamp(34px,7vw,52px);line-height:1.05}
+.big small{font-size:.38em;color:var(--mute);font-family:system-ui,sans-serif;margin-left:6px}
+.lbl{font-size:12px;text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--chip)}
+.up{color:var(--up)}.down{color:var(--down)}
+.notice{margin-top:14px;font-size:13px;color:var(--mute);border-left:3px solid var(--gold);padding:6px 12px;background:var(--chip);border-radius:0 8px 8px 0}
+label{font-size:13px;color:var(--mute);display:block;margin-bottom:4px}
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;width:100%}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>div{flex:1;min-width:120px}
+</style>
+<header class="top"><div class="wrap">
+  <div class="brand"><i></i>GoldCast India</div>
+  <h1>Gold price today, and where it may go next</h1>
+  <p class="sub">Live-style rates per gram, 8 gram and 10 gram for every karat, a plain-English guide to gold quality, and a transparent forecast with a range, not a false promise.</p>
+  <div class="hero">
+    <div class="card">
+      <div class="lbl">24K gold (999) · per gram</div>
+      <div class="big" id="heroPrice">–</div>
+      <div style="margin-top:8px" id="heroMeta"></div>
+      <div class="row" style="margin-top:16px;align-items:flex-end">
+        <div><label for="basePrice">Update with today's 24K rate (₹/gram)</label><input id="basePrice" type="number" inputmode="decimal" min="1000" step="1" value="13117"></div>
+        <div style="flex:0 0 auto"><button id="resetPrice" class="btn">Reset</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="lbl">Forecast snapshot</div>
+      <div id="snap" style="margin-top:8px;display:grid;gap:10px"></div>
+    </div>
+  </div>
+  <div class="notice" id="staleNote"></div>
+</div></header>
+
+<style>
+section{padding:30px 0 4px}
+section h2{font-size:26px;margin-bottom:4px}
+.lead{color:var(--mute);margin:0 0 14px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:10px 12px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute);font-weight:600}
+td.k{font-weight:700}
+.scroll{overflow-x:auto}
+.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:8px;cursor:pointer}
+.btn[aria-pressed=true]{background:var(--gold);color:#fff;border-color:var(--gold);font-weight:600}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.tag{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+</style>
+<main class="wrap">
+<section id="prices">
+  <h2>Gold rate by quality</h2>
+  <p class="lead">Price per gram, 8 gram and 10 gram. Rates exclude GST and making charges.</p>
+  <div class="card scroll"><table id="priceTable"></table></div>
+</section>
+
+<section id="quality">
+  <h2>Types of gold quality (karat)</h2>
+  <p class="lead">Karat tells you how much of the metal is pure gold. 24 karat means 24 of 24 parts.</p>
+  <div id="qualityCards" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px"></div>
+</section>
+
+<style>
+.chartbox{position:relative}
+svg text{fill:var(--mute);font:12px system-ui,sans-serif}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,.15);display:none;min-width:150px;z-index:2}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:10px 0 2px}
+.legend span i{display:inline-block;vertical-align:middle;margin-right:6px}
+</style>
+<section id="forecast">
+  <h2>Price forecast</h2>
+  <p class="lead">24K gold, ₹ per gram. The shaded band is an 80% range: it widens the further out we look, because nobody knows the future price.</p>
+  <div class="card">
+    <div class="row" style="justify-content:space-between;margin-bottom:12px">
+      <div><div class="lbl" style="margin-bottom:6px">Outlook scenario</div>
+        <div class="seg" id="scen">
+          <button class="btn" data-s="bear" aria-pressed="false">Cautious</button>
+          <button class="btn" data-s="base" aria-pressed="true">Base</button>
+          <button class="btn" data-s="bull" aria-pressed="false">Bullish</button>
+        </div></div>
+      <div><div class="lbl" style="margin-bottom:6px">Look ahead</div>
+        <div class="seg" id="hor">
+          <button class="btn" data-h="30" aria-pressed="false">30 days</button>
+          <button class="btn" data-h="90" aria-pressed="true">3 months</button>
+          <button class="btn" data-h="180" aria-pressed="false">6 months</button>
+          <button class="btn" data-h="365" aria-pressed="false">1 year</button>
+        </div></div>
+    </div>
+    <div class="chartbox" id="chartbox"><svg id="chart" role="img" aria-label="Gold price history and forecast chart"></svg><div class="tip" id="tip"></div></div>
+    <div class="legend">
+      <span><i style="width:18px;height:3px;background:var(--hist)"></i>Recent rates (sampled)</span>
+      <span><i style="width:18px;height:0;border-top:3px dashed var(--gold)"></i>Forecast (median)</span>
+      <span><i style="width:14px;height:12px;background:var(--gold-soft);border:1px solid var(--gold)"></i>80% range</span>
+    </div>
+  </div>
+  <div class="card scroll" style="margin-top:14px"><div class="lbl" style="margin-bottom:6px" id="fcTitle">Forecast table</div><table id="fcTable"></table></div>
+</section>
+
+<section id="calc">
+  <h2>Jewellery cost calculator</h2>
+  <p class="lead">Estimate what a piece will cost at today's rate.</p>
+  <div class="card">
+    <div class="row">
+      <div><label for="cWeight">Weight (grams)</label><input id="cWeight" type="number" min="0" step="0.1" value="8"></div>
+      <div><label for="cKarat">Quality</label><select id="cKarat"></select></div>
+      <div><label for="cMaking">Making charges (%)</label><input id="cMaking" type="number" min="0" max="40" step="0.5" value="10"></div>
+    </div>
+    <div id="cOut" style="margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px"></div>
+    <p class="lbl" style="text-transform:none;letter-spacing:0;margin:12px 0 0">GST of 3% is applied to gold value plus making charges. Shops differ; treat this as an estimate.</p>
+  </div>
+</section>
+
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.card h3{font-size:18px;margin-bottom:8px}
+.card ul{margin:0;padding-left:18px;color:var(--mute)}
+a{color:var(--gold)}
+footer{margin:40px 0 50px;padding-top:18px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+</style>
+<section id="how">
+  <h2>How the forecast works</h2>
+  <p class="lead">Simple on purpose, so you can see every assumption.</p>
+  <div class="two">
+    <div class="card"><h3>The model</h3>
+      <ul>
+        <li>Start from the latest 24K rate.</li>
+        <li>Apply a yearly trend for the scenario you pick: cautious −8%, base +10%, bullish +22%.</li>
+        <li>Add uncertainty from gold's recent volatility, about 18% a year. Gold fell almost 9% in the month to 8 Dec, so a wide range is fair.</li>
+        <li>If the rate is older than today, the range starts wider to reflect the gap.</li>
+        <li>Other karats are 24K × purity (22K = 91.6%, 18K = 75%).</li>
+      </ul></div>
+    <div class="card"><h3>What the experts say (USD per ounce)</h3>
+      <ul>
+        <li>HSBC: average $4,825 in 2027, range $4,300–$5,300</li>
+        <li>Goldman Sachs: $4,650 by end-2027</li>
+        <li>UBS: $5,000 by end-2027</li>
+        <li>Metals Focus: 2027 average $5,330</li>
+        <li>Reuters poll (July): 2027 average $4,610</li>
+      </ul>
+      <p style="font-size:13px;color:var(--mute);margin:8px 0 0">Banks keep revising these. Sources: <a href="https://www.bullionbypost.co.uk/info/gold-price-forecast-2027/">Bullion By Post</a>, <a href="https://news.metal.com/newscontent/104175277">SMM / Metals Focus</a>, <a href="https://www.kitco.com/news/off-the-wire/2026-07-29/gold-forecasts-fall-central-bank-buying-expected-cushion-retreat">Reuters via Kitco</a>.</p></div>
+  </div>
+  <div class="card" style="margin-top:14px"><h3>What moves gold in India</h3>
+    <ul>
+      <li>US interest rates and the dollar: higher rates and a stronger dollar usually press gold down.</li>
+      <li>The rupee: a weaker rupee makes gold dearer in India even if world prices are flat.</li>
+      <li>Central bank buying and geopolitical worries support prices.</li>
+      <li>Import duty, GST, and demand around weddings and festivals.</li>
+    </ul></div>
+</section>
+<footer>
+  <strong>Not financial advice.</strong> Forecasts are estimates from a simple model and can be wrong. Never decide on a purchase or investment from this page alone. Rates are sampled from published Indian bullion and jeweller rates (Malabar, IBJA-linked and news reports, 8 Nov–9 Dec 2026) and vary by city and shop. Check your jeweller's rate before buying.
+</footer>
+</main>
+
+<script>
+(function(){
+  const INR=n=>"₹"+Math.round(n).toLocaleString("en-IN");
+  const DAY=864e5;
+  const KARATS=[
+    {k:"24K",p:.999,fine:"999",use:"Bars, coins, investment",note:"Purest form. Too soft for most jewellery."},
+    {k:"22K",p:22/24,fine:"916",use:"Traditional jewellery",note:"Hallmark 916. The usual choice for Indian jewellery."},
+    {k:"18K",p:.75,fine:"750",use:"Diamond and studded pieces",note:"Harder and more durable, mixed with copper or silver."},
+    {k:"14K",p:.583,fine:"585",use:"Everyday, modern designs",note:"Strong and affordable, paler in colour."},
+    {k:"9K",p:.375,fine:"375",use:"Budget and light wear",note:"Lowest hallmark grade in India. Least gold content."}
+  ];
+  // 24K price per gram, sampled from published reports (see footer)
+  const HIST=[["2026-11-08",14357],["2026-11-17",13480],["2026-12-02",12759],["2026-12-04",12785],["2026-12-08",13102],["2026-12-09",13117]]
+    .map(([d,v])=>({t:new Date(d+"T12:00:00+05:30").getTime(),v}));
+  const LAST_VERIFIED=HIST[HIST.length-1];
+  const SCEN={bear:-.08,base:.10,bull:.22};
+  const SIGMA=.18;
+  const Z80=1.2816;
+  let scen="base",horizon=90,userPrice=null;
+  const $=id=>document.getElementById(id);
+  const today=()=>{const d=new Date();d.setHours(12,0,0,0);return d.getTime()};
+
+  function origin(){
+    if(userPrice&&Math.abs(userPrice-LAST_VERIFIED.v)>0.5) return {t:today(),v:userPrice,fresh:true};
+    return {t:LAST_VERIFIED.t,v:LAST_VERIFIED.v,fresh:false};
+  }
+  function proj(o,t){ // t: timestamp
+    const yrs=Math.max(0,(t-o.t)/DAY)/365;
+    const mid=o.v*Math.exp(SCEN[scen]*yrs);
+    const s=SIGMA*Math.sqrt(yrs);
+    return {mid,lo:mid*Math.exp(-Z80*s),hi:mid*Math.exp(Z80*s)};
+  }
+  const fmtDate=t=>new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"});
+  const fmtShort=t=>new Date(t).toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+
+  function renderHero(){
+    const o=origin(),now=proj(o,today());
+    const cur=now.mid;
+    $("heroPrice").innerHTML=INR(cur)+"<small>/ gram</small>";
+    const prev=HIST[HIST.length-2].v, ch=(o.fresh?o.v:LAST_VERIFIED.v)-prev, pc=ch/prev*100;
+    const dir=ch>=0?"up":"down";
+    $("heroMeta").innerHTML=`<span class="pill ${dir}">${ch>=0?"▲":"▼"} ${INR(Math.abs(ch))} (${Math.abs(pc).toFixed(2)}%)</span> <span class="lbl" style="text-transform:none;letter-spacing:0"> vs ${fmtShort(HIST[HIST.length-2].t)}</span>`;
+    const stale=Math.round((today()-LAST_VERIFIED.t)/DAY);
+    $("staleNote").textContent=o.fresh
+      ? `Using your rate of ${INR(o.v)}/g for 24K as of today. Forecasts start from it.`
+      : `Last verified market rate: ${fmtDate(LAST_VERIFIED.t)}${stale>0?` (${stale} days ago). The price shown above is a model estimate for today. For an exact figure, type today's rate in the box.`:"."}`;
+  }
+  function renderSnapshot(){
+    const o=origin(),now=proj(o,today());
+    const items=[["Tomorrow",1],["In 7 days",7],["In 30 days",30]];
+    $("snap").innerHTML=items.map(([n,d])=>{
+      const t=today()+d*DAY,p=proj(o,t);
+      const ch=(p.mid/now.mid-1)*100;
+      return `<div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:8px">
+        <div><div style="font-weight:600">${n}</div><div class="lbl" style="text-transform:none;letter-spacing:0">${INR(p.lo)} – ${INR(p.hi)}</div></div>
+        <div style="text-align:right"><div style="font-family:Georgia,serif;font-size:22px">${INR(p.mid)}</div><span class="${ch>=0?"up":"down"}" style="font-size:13px;font-weight:600">${ch>=0?"▲":"▼"} ${Math.abs(ch).toFixed(2)}%</span></div></div>`}).join("")
+      +`<div class="lbl" style="text-transform:none;letter-spacing:0">24K per gram, 80% range below each figure.</div>`;
+  }
+  function renderPrices(){
+    const o=origin(),base=proj(o,today()).mid;
+    let h=`<tr><th>Quality</th><th>Purity</th><th>1 gram</th><th>8 gram</th><th>10 gram</th></tr>`;
+    KARATS.forEach(q=>{
+      const pg=q.k==="24K"?base:base*q.p;
+      h+=`<tr><td class="k">${q.k}</td><td>${(q.p*100).toFixed(1)}%</td><td>${INR(pg)}</td><td>${INR(pg*8)}</td><td>${INR(pg*10)}</td></tr>`});
+    $("priceTable").innerHTML=h;
+  }
+  function renderQuality(){
+    $("qualityCards").innerHTML=KARATS.map(q=>`<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><h3>${q.k}</h3><span class="pill">${q.fine}</span></div>
+      <div class="lbl">${(q.p*100).toFixed(1)}% pure gold</div>
+      <div style="margin:8px 0 4px;font-weight:600">${q.use}</div><div style="color:var(--mute);font-size:14px">${q.note}</div></div>`).join("");
+    $("cKarat").innerHTML=KARATS.map((q,i)=>`<option value="${i}" ${q.k==="22K"?"selected":""}>${q.k} (${q.fine})</option>`).join("");
+  }
+  function renderTable(){
+    const o=origin(),t0=today();
+    const rows=[["Tomorrow",1],["1 week",7],["15 days",15],["1 month",30],["3 months",90],["6 months",180],["1 year",365]].filter(r=>r[1]<=Math.max(horizon,30)||true);
+    let h=`<tr><th>When</th><th>Date</th><th>24K / gram</th><th>22K / gram</th><th>22K / 8 g</th><th>24K / 10 g</th><th>80% range (24K/g)</th></tr>`;
+    rows.forEach(([n,d])=>{const p=proj(o,t0+d*DAY);
+      h+=`<tr><td class="k">${n}</td><td>${fmtShort(t0+d*DAY)}</td><td>${INR(p.mid)}</td><td>${INR(p.mid*22/24)}</td><td>${INR(p.mid*22/24*8)}</td><td>${INR(p.mid*10)}</td><td>${INR(p.lo)} – ${INR(p.hi)}</td></tr>`});
+    $("fcTable").innerHTML=h;
+    $("fcTitle").textContent="Forecast table · "+{bear:"Cautious",base:"Base",bull:"Bullish"}[scen]+" scenario";
+  }
+  function renderCalc(){
+    const w=Math.max(0,+$("cWeight").value||0),q=KARATS[+$("cKarat").value],mk=Math.max(0,+$("cMaking").value||0);
+    const o=origin(),b=proj(o,today()).mid,pg=q.k==="24K"?b:b*q.p;
+    const gold=pg*w,making=gold*mk/100,gst=(gold+making)*.03,total=gold+making+gst;
+    const cell=(l,v,big)=>`<div><div class="lbl">${l}</div><div style="font-family:Georgia,serif;font-size:${big?28:20}px">${INR(v)}</div></div>`;
+    $("cOut").innerHTML=cell("Gold value",gold)+cell("Making charges",making)+cell("GST 3%",gst)+cell("Estimated total",total,true);
+  }
+
+  // ---- chart ----
+  let geo=null;
+  function renderChart(){
+    const svg=$("chart"),box=$("chartbox"),W=Math.max(300,box.clientWidth),H=W<520?300:360;
+    const m={l:W<520?52:62,r:W<520?14:20,t:16,b:30};
+    svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("width",W);svg.setAttribute("height",H);
+    const o=origin(),t0=today();
+    const hist=HIST.slice();if(o.fresh)hist.push({t:o.t,v:o.v});
+    const tEnd=t0+horizon*DAY,tStart=hist[0].t;
+    const N=60,fc=[];
+    for(let i=0;i<=N;i++){const t=o.t+(tEnd-o.t)*i/N;fc.push({t,...proj(o,t)});}
+    let vmin=Infinity,vmax=-Infinity;
+    hist.forEach(p=>{vmin=Math.min(vmin,p.v);vmax=Math.max(vmax,p.v)});
+    fc.forEach(p=>{vmin=Math.min(vmin,p.lo);vmax=Math.max(vmax,p.hi)});
+    const pad=(vmax-vmin)*.08;vmin-=pad;vmax+=pad;
+    const X=t=>m.l+(t-tStart)/(tEnd-tStart)*(W-m.l-m.r),Y=v=>m.t+(1-(v-vmin)/(vmax-vmin))*(H-m.t-m.b);
+    let s="";
+    // y grid
+    const step=niceStep((vmax-vmin)/4);
+    for(let v=Math.ceil(vmin/step)*step;v<=vmax;v+=step){s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end">${INR(v)}</text>`}
+    // x ticks
+    const nt=W<520?4:6;
+    for(let i=0;i<=nt;i++){const t=tStart+(tEnd-tStart)*i/nt;s+=`<text x="${X(t)}" y="${H-8}" text-anchor="${i==0?"start":i==nt?"end":"middle"}">${fmtShort(t)}${(tEnd-tStart)>300*DAY&&i%2==0?" "+new Date(t).getFullYear():""}</text>`}
+    // band
+    const up=fc.map(p=>`${X(p.t)},${Y(p.hi)}`).join(" "),dn=fc.slice().reverse().map(p=>`${X(p.t)},${Y(p.lo)}`).join(" ");
+    s+=`<polygon points="${up} ${dn}" fill="var(--gold-soft)" stroke="none"/>`;
+    // today marker
+    if(t0>=tStart&&t0<=tEnd)s+=`<line x1="${X(t0)}" x2="${X(t0)}" y1="${m.t}" y2="${H-m.b}" stroke="var(--line)" stroke-dasharray="3 4"/><text x="${X(t0)+4}" y="${m.t+10}">Today</text>`;
+    // history + forecast lines
+    s+=`<polyline fill="none" stroke="var(--hist)" stroke-width="2" stroke-linejoin="round" points="${hist.map(p=>`${X(p.t)},${Y(p.v)}`).join(" ")}"/>`;
+    s+=`<polyline fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="7 5" points="${fc.map(p=>`${X(p.t)},${Y(p.mid)}`).join(" ")}"/>`;
+    hist.forEach(p=>{s+=`<circle cx="${X(p.t)}" cy="${Y(p.v)}" r="3.5" fill="var(--hist)" stroke="var(--card)" stroke-width="2"/>`});
+    // direct label at forecast end
+    const e=fc[fc.length-1],anchor=X(e.t)>W-110?"end":"start";
+    s+=`<text x="${X(e.t)+(anchor=="end"?-6:6)}" y="${Y(e.mid)-8}" text-anchor="${anchor}" style="fill:var(--ink);font-weight:600">${INR(e.mid)}</text>`;
+    s+=`<g id="cross" style="display:none"><line id="cl" y1="${m.t}" y2="${H-m.b}" stroke="var(--mute)"/><circle id="cd" r="5" fill="var(--gold)" stroke="var(--card)" stroke-width="2"/></g>`;
+    svg.innerHTML=s;
+    geo={W,H,m,X,Y,hist,fc,tStart,tEnd,o};
+  }
+  function niceStep(r){const e=Math.pow(10,Math.floor(Math.log10(r))),f=r/e;return (f<1.5?1:f<3.5?2:f<7.5?5:10)*e}
+  function hover(ev){
+    if(!geo)return;
+    const svg=$("chart"),r=svg.getBoundingClientRect(),x=(ev.clientX-r.left)*(geo.W/r.width);
+    const {m,X,Y,hist,fc}=geo;
+    if(x<m.l||x>geo.W-m.r){leave();return}
+    const t=geo.tStart+(x-m.l)/(geo.W-m.l-m.r)*(geo.tEnd-geo.tStart);
+    let html,px,py;
+    if(t<=geo.o.t){ // history: nearest point
+      let b=hist[0];hist.forEach(p=>{if(Math.abs(p.t-t)<Math.abs(b.t-t))b=p});
+      html=`<div class="lbl">${fmtDate(b.t)}</div><div style="font-weight:700">${INR(b.v)} / g</div><div style="color:var(--mute)">24K · reported rate</div>`;
+      px=X(b.t);py=Y(b.v);
+    }else{
+      let b=fc[0];fc.forEach(p=>{if(Math.abs(p.t-t)<Math.abs(b.t-t))b=p});
+      html=`<div class="lbl">${fmtDate(b.t)} · forecast</div><div style="font-weight:700">${INR(b.mid)} / g</div><div style="color:var(--mute)">Range ${INR(b.lo)} – ${INR(b.hi)}</div><div style="color:var(--mute)">22K: ${INR(b.mid*22/24)} / g</div>`;
+      px=X(b.t);py=Y(b.mid);
+    }
+    const c=svg_q("cross");c.style.display="";svg_q("cl").setAttribute("x1",px);svg_q("cl").setAttribute("x2",px);svg_q("cd").setAttribute("cx",px);svg_q("cd").setAttribute("cy",py);
+    const tip=$("tip");tip.innerHTML=html;tip.style.display="block";
+    const tw=tip.offsetWidth;tip.style.left=Math.min(Math.max(px*(r.width/geo.W)-tw/2,0),r.width-tw)+"px";tip.style.top=Math.max(py*(r.height/geo.H)-tip.offsetHeight-14,0)+"px";
+  }
+  const svg_q=id=>document.getElementById(id);
+  function leave(){$("tip").style.display="none";const c=svg_q("cross");if(c)c.style.display="none"}
+
+  function all(){renderHero();renderSnapshot();renderPrices();renderTable();renderChart();renderCalc()}
+  renderQuality();
+  $("basePrice").addEventListener("input",e=>{const v=+e.target.value;userPrice=v>=1000?v:null;all()});
+  $("resetPrice").addEventListener("click",()=>{$("basePrice").value=LAST_VERIFIED.v;userPrice=null;all()});
+  document.querySelectorAll("#scen button").forEach(b=>b.addEventListener("click",()=>{scen=b.dataset.s;document.querySelectorAll("#scen button").forEach(x=>x.setAttribute("aria-pressed",x===b));all()}));
+  document.querySelectorAll("#hor button").forEach(b=>b.addEventListener("click",()=>{horizon=+b.dataset.h;document.querySelectorAll("#hor button").forEach(x=>x.setAttribute("aria-pressed",x===b));renderChart()}));
+  ["cWeight","cKarat","cMaking"].forEach(i=>$(i).addEventListener("input",renderCalc));
+  const sv=$("chart");sv.addEventListener("pointermove",hover);sv.addEventListener("pointerleave",leave);
+  let rz;addEventListener("resize",()=>{clearTimeout(rz);rz=setTimeout(renderChart,100)});
+  all();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
